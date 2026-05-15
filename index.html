@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alona ⚽ Football Trials 2026/27</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-900: #0a1628;
+    --blue-800: #0d2244;
+    --blue-700: #0f3460;
+    --blue-600: #1565c0;
+    --blue-500: #1e88e5;
+    --blue-400: #42a5f5;
+    --blue-100: #e3f0fb;
+    --blue-50:  #f0f7ff;
+    --accent:   #3b82f6;
+    --accent-glow: rgba(59,130,246,0.35);
+    --yellow:   #f59e0b;
+    --yellow-light: #fef3c7;
+    --surface:  #ffffff;
+    --surface-2: #f8fafc;
+    --border:   #e2e8f0;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.05);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06);
+    --shadow-blue: 0 8px 32px rgba(59,130,246,0.18);
+    --radius-sm: 8px;
+    --radius: 16px;
+    --radius-lg: 24px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f0f4f8;
+    color: var(--text-primary);
+    min-height: 100vh;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-700) 55%, var(--blue-600) 100%);
+    color: white;
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 50%, rgba(59,130,246,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 30%, rgba(99,179,237,0.15) 0%, transparent 60%);
+  }
+  header::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  }
+  .header-inner { position: relative; z-index: 1; }
+  .header-icon { font-size: 3rem; margin-bottom: 10px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); }
+  header h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #ffffff 30%, #93c5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  header p.subtitle {
+    margin-top: 10px; font-size: 1rem; opacity: 0.75;
+    font-weight: 500; letter-spacing: 0.2px;
+  }
+  .header-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(245,158,11,0.15);
+    border: 1px solid rgba(245,158,11,0.4);
+    color: #fcd34d;
+    font-weight: 700; font-size: 0.85rem; padding: 6px 16px; border-radius: 100px;
+    margin-top: 14px;
+    backdrop-filter: blur(10px);
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main { max-width: 1160px; margin: 0 auto; padding: 32px 20px 80px; }
+
+  /* ── SYNC BAR ── */
+  .sync-bar {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 28px; font-size: 0.85rem;
+  }
+  .sync-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16,185,129,0.2);
+    animation: pulse-dot 2s infinite; flex-shrink: 0;
+  }
+  @keyframes pulse-dot {
+    0%,100% { box-shadow: 0 0 0 3px rgba(16,185,129,0.2); }
+    50% { box-shadow: 0 0 0 6px rgba(16,185,129,0.08); }
+  }
+  .sync-status { color: #059669; font-size: 0.85rem; }
+
+  /* ── DASHBOARD ── */
+  .dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .stat-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--blue-600), var(--blue-400));
+  }
+  .stat-card.next::before { background: linear-gradient(90deg, #f59e0b, #fcd34d); }
+  .stat-card.accepted::before { background: linear-gradient(90deg, #10b981, #34d399); }
+  .stat-card-bg {
+    position: absolute; right: -8px; top: 50%; transform: translateY(-50%);
+    font-size: 4rem; opacity: 0.05; user-select: none;
+  }
+  .stat-label {
+    font-size: 0.72rem; font-weight: 700; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .stat-num {
+    font-size: 2.8rem; font-weight: 900; color: var(--blue-700);
+    line-height: 1; letter-spacing: -2px;
+  }
+  .stat-card.next .stat-num { font-size: 1.1rem; letter-spacing: -0.5px; color: var(--text-primary); font-weight: 700; }
+  .countdown {
+    display: inline-block; margin-top: 8px; font-size: 0.8rem; font-weight: 700;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  /* ── CONTROLS ── */
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    margin-bottom: 24px;
+  }
+  .controls select, .controls input[type=text] {
+    padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    font-size: 0.9rem; background: var(--surface); color: var(--text-primary);
+    font-family: inherit; font-weight: 500;
+    outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: var(--shadow-sm);
+  }
+  .controls select:focus, .controls input[type=text]:focus {
+    border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+  .btn {
+    padding: 10px 20px; border: none; border-radius: var(--radius-sm); cursor: pointer;
+    font-size: 0.9rem; font-weight: 700; transition: all 0.18s;
+    font-family: inherit; letter-spacing: 0.2px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-500));
+    color: white; box-shadow: 0 4px 14px rgba(21,101,192,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(21,101,192,0.5); }
+  .btn-secondary {
+    background: var(--surface); color: var(--blue-600);
+    border: 1.5px solid var(--border); box-shadow: var(--shadow-sm);
+  }
+  .btn-secondary:hover { border-color: var(--accent); background: var(--blue-50); }
+  .btn-pdf {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    color: white; box-shadow: 0 4px 14px rgba(220,38,38,0.35);
+  }
+  .btn-pdf:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(220,38,38,0.45); }
+  .controls-right { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex; gap: 4px; margin-bottom: 24px;
+    background: var(--surface); padding: 5px; border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+    width: fit-content; flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 9px 20px; border-radius: 6px; border: none;
+    background: transparent; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    transition: all 0.18s; color: var(--text-secondary); font-family: inherit;
+  }
+  .tab-btn:hover { background: var(--blue-50); color: var(--blue-600); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-500));
+    color: white; box-shadow: 0 2px 8px rgba(21,101,192,0.35);
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 20px;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);
+    background: var(--surface); padding: 5px 12px; border-radius: 100px;
+    border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+  }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 24px;
+  }
+  .club-card {
+    background: var(--surface);
+    border-radius: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+    overflow: hidden;
+    transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .club-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 48px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06);
+  }
+
+  /* Coloured left accent stripe */
+  .club-card::before {
+    content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 5px;
+    background: linear-gradient(180deg, #94a3b8, #cbd5e1);
+  }
+  .club-card.status-accepted::before  { background: linear-gradient(180deg, #2563eb, #60a5fa); }
+  .club-card.status-rejected::before  { background: linear-gradient(180deg, #dc2626, #f87171); }
+  .club-card.status-attended::before  { background: linear-gradient(180deg, #d97706, #fbbf24); }
+  .club-card.status-confirmed::before { background: linear-gradient(180deg, #7c3aed, #a78bfa); }
+  .club-card.status-pending::before   { background: linear-gradient(180deg, #94a3b8, #cbd5e1); }
+
+  .card-header {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 20px 20px 14px 24px;
+  }
+  .club-logo {
+    width: 54px; height: 54px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.95rem; font-weight: 900; color: white; flex-shrink: 0;
+    letter-spacing: -0.5px; font-family: inherit;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    cursor: default; user-select: none;
+  }
+
+  /* Inline date/time inputs on card */
+  .card-date-input {
+    border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 4px 8px; font-size: 0.85rem; font-family: inherit;
+    color: var(--text-primary); background: var(--surface-2);
+    transition: border-color 0.2s, box-shadow 0.2s; cursor: pointer;
+  }
+  .card-date-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); background: white; }
+  .card-time-input {
+    border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 4px 8px; font-size: 0.85rem; font-family: inherit; font-weight: 600;
+    color: var(--text-primary); background: var(--surface-2); width: 110px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .card-time-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); background: white; }
+  .card-time-input::placeholder { color: var(--text-muted); font-weight: 400; }
+  .club-name-wrap { flex: 1; min-width: 0; }
+  .club-name {
+    font-weight: 800; font-size: 1.18rem; color: var(--text-primary);
+    letter-spacing: -0.4px; line-height: 1.2; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .club-website {
+    font-size: 0.76rem; color: var(--blue-500); text-decoration: none;
+    font-weight: 600; display: inline-flex; align-items: center; gap: 3px; margin-top: 4px;
+    opacity: 0.85; transition: opacity 0.15s;
+  }
+  .club-website:hover { opacity: 1; text-decoration: underline; }
+
+  .card-stars-wrap { flex-shrink: 0; padding-top: 2px; }
+
+  .card-divider { height: 1px; background: var(--border); margin: 0 20px 0 24px; }
+
+  .card-body { padding: 14px 20px 16px 24px; }
+  .card-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin-bottom: 9px; font-size: 0.88rem; color: var(--text-secondary);
+    line-height: 1.4;
+  }
+  .card-row:last-child { margin-bottom: 0; }
+  .card-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; width: 20px; text-align: center; }
+  .card-row strong { font-weight: 700; color: var(--text-primary); }
+  .tbc { color: var(--text-muted); font-style: italic; }
+
+  .card-date-block { display: flex; flex-direction: column; gap: 2px; }
+  .card-countdown {
+    display: inline-block; font-size: 0.72rem; font-weight: 800;
+    padding: 2px 8px; border-radius: 100px; margin-top: 3px;
+    background: #fff3cd; color: #92400e; border: 1px solid #fde68a;
+  }
+  .card-countdown.today  { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+  .card-countdown.past   { background: #f1f5f9; color: #64748b; border-color: #e2e8f0; }
+  .card-countdown.soon   { background: #dcfce7; color: #15803d; border-color: #86efac; }
+
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 100px;
+    font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px;
+  }
+  .status-badge::before {
+    content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+  }
+  .status-pending   { background: #f1f5f9; color: #64748b; }
+  .status-pending::before   { background: #94a3b8; }
+  .status-confirmed { background: #f5f3ff; color: #6d28d9; }
+  .status-confirmed::before { background: #7c3aed; }
+  .status-attended  { background: #fffbeb; color: #b45309; }
+  .status-attended::before  { background: #d97706; }
+  .status-accepted  { background: #eff6ff; color: #1d4ed8; }
+  .status-accepted::before  { background: #2563eb; }
+  .status-rejected  { background: #fef2f2; color: #b91c1c; }
+  .status-rejected::before  { background: #dc2626; }
+
+  .stars { display: flex; gap: 2px; cursor: pointer; }
+  .star { font-size: 1.25rem; transition: transform 0.15s cubic-bezier(0.34,1.56,0.64,1); user-select: none; line-height: 1; }
+  .star:hover { transform: scale(1.45); }
+
+  .notes-label {
+    font-size: 0.7rem; font-weight: 700; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 5px; margin-top: 4px;
+  }
+  .notes-input {
+    width: 100%; border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 9px 12px; font-size: 0.86rem; resize: none; font-family: inherit;
+    color: var(--text-primary); transition: border-color 0.2s, box-shadow 0.2s;
+    min-height: 66px; background: var(--surface-2); line-height: 1.5;
+  }
+  .notes-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); background: white; }
+  .notes-input::placeholder { color: var(--text-muted); }
+
+  .card-footer {
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    padding: 12px 20px 14px 24px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .status-select {
+    flex: 1; min-width: 120px; padding: 8px 10px; border-radius: 10px;
+    border: 1.5px solid var(--border); font-size: 0.84rem; background: var(--surface);
+    color: var(--text-primary); cursor: pointer; font-family: inherit; font-weight: 600;
+    transition: border-color 0.2s;
+  }
+  .status-select:focus { outline: none; border-color: var(--accent); }
+  .btn-sm {
+    padding: 8px 14px; border-radius: 10px; border: none;
+    font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    transition: all 0.15s; white-space: nowrap;
+  }
+  .btn-attend { background: #dcfce7; color: #15803d; }
+  .btn-attend:hover { background: #bbf7d0; transform: translateY(-1px); }
+  .btn-del { background: #fee2e2; color: #b91c1c; }
+  .btn-del:hover { background: #fecaca; transform: translateY(-1px); }
+
+  /* ── TABLE VIEW ── */
+  .table-wrapper { overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow-md); border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 0.9rem; }
+  thead { background: linear-gradient(135deg, var(--blue-900), var(--blue-700)); color: white; }
+  th {
+    padding: 14px 16px; text-align: left; font-weight: 700;
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.8px; white-space: nowrap;
+  }
+  td { padding: 14px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tbody tr { transition: background 0.15s; }
+  tbody tr:hover td { background: var(--blue-50); }
+  tbody tr:last-child td { border-bottom: none; }
+  .table-club { font-weight: 800; font-size: 0.95rem; }
+  td input.tbl-note {
+    width: 100%; border: 1.5px solid var(--border); border-radius: 6px;
+    padding: 6px 9px; font-size: 0.85rem; font-family: inherit; background: var(--surface-2);
+    transition: border-color 0.2s; color: var(--text-primary);
+  }
+  td input.tbl-note:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+  .checked-cell { text-align: center; font-size: 1.4rem; cursor: pointer; user-select: none; }
+  .tbl-stars { display: flex; gap: 2px; }
+  .tbl-star { font-size: 1.1rem; cursor: pointer; transition: transform 0.12s; }
+  .tbl-star:hover { transform: scale(1.3); }
+
+  /* ── ADD CLUB MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(10,22,40,0.6); backdrop-filter: blur(6px);
+    z-index: 100; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface); border-radius: var(--radius-lg); padding: 32px;
+    width: 100%; max-width: 500px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.25), 0 8px 24px rgba(0,0,0,0.12);
+    max-height: 90vh; overflow-y: auto; border: 1px solid var(--border);
+  }
+  .modal h2 {
+    font-size: 1.4rem; margin-bottom: 24px; color: var(--text-primary);
+    font-weight: 800; letter-spacing: -0.5px;
+  }
+  .form-row { margin-bottom: 16px; }
+  .form-row label {
+    display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 6px;
+    color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.6px;
+  }
+  .form-row input, .form-row select, .form-row textarea {
+    width: 100%; padding: 10px 13px; border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm); font-size: 0.92rem; font-family: inherit;
+    color: var(--text-primary); background: var(--surface-2);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+    outline: none; border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow); background: white;
+  }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 24px; }
+
+  /* ── SPORTING SECTION ── */
+  .sporting-section {
+    background: var(--surface); border-radius: var(--radius);
+    box-shadow: var(--shadow-md); padding: 28px;
+    border: 1px solid var(--border);
+  }
+  .sporting-section h2 {
+    font-size: 1.2rem; font-weight: 800; color: var(--text-primary);
+    margin-bottom: 18px; display: flex; align-items: center; gap: 10px;
+    letter-spacing: -0.3px;
+  }
+  .sporting-table-wrap { overflow-x: auto; border-radius: var(--radius-sm); }
+  .sporting-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .sporting-table th {
+    background: linear-gradient(135deg, var(--blue-900), var(--blue-700));
+    color: white; padding: 12px 14px; text-align: center;
+    white-space: nowrap; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.5px;
+  }
+  .sporting-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); text-align: center; }
+  .sporting-table tr:last-child td { border-bottom: none; }
+  .sporting-table tbody tr:hover td { background: var(--blue-50); }
+  .highlight-alona {
+    background: linear-gradient(135deg, #fef9c3, #fef08a) !important;
+    font-weight: 800; color: #854d0e;
+  }
+  .sporting-table .date-col { text-align: left; font-weight: 700; white-space: nowrap; }
+
+  /* ── PRINT ── */
+  @media print {
+    header, .controls, .tabs, .modal-overlay, .btn-del, .card-footer .btn, .sync-bar { display: none !important; }
+    body { background: white; }
+    .club-card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .dashboard { grid-template-columns: 1fr 1fr; }
+    .controls-right { margin-left: 0; width: 100%; }
+    header { padding: 36px 16px 30px; }
+    main { padding: 20px 14px 60px; }
+    .tabs { width: 100%; }
+    .tab-btn { flex: 1; text-align: center; }
+  }
+
+  /* ── CRITERIA ── */
+  .card-criteria {
+    padding: 14px 20px 16px 24px;
+    background: var(--surface-2);
+    border-top: 1px solid var(--border);
+  }
+  .criteria-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .criteria-title {
+    font-size: 0.68rem; font-weight: 800; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  /* ── NEXT TRIAL BANNER ── */
+  .next-trial-banner {
+    display: flex; align-items: center; gap: 24px;
+    background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-700) 100%);
+    border-radius: 18px; padding: 20px 28px; margin-bottom: 20px;
+    box-shadow: 0 8px 32px rgba(15,52,96,0.25);
+    position: relative; overflow: hidden;
+  }
+  .next-trial-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 100% at 90% 50%, rgba(59,130,246,0.3) 0%, transparent 70%);
+  }
+  .ntb-label {
+    font-size: 0.65rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 1.5px; color: rgba(255,255,255,0.5); margin-bottom: 4px;
+  }
+  .ntb-club { font-size: 1.25rem; font-weight: 900; color: white; letter-spacing: -0.5px; }
+  .ntb-date { font-size: 0.85rem; color: rgba(255,255,255,0.7); font-weight: 500; margin-top: 3px; }
+  .ntb-divider { width: 1px; height: 52px; background: rgba(255,255,255,0.15); flex-shrink: 0; }
+  .ntb-countdown { text-align: center; flex-shrink: 0; position: relative; z-index: 1; }
+  .ntb-days-num {
+    font-size: 3rem; font-weight: 900; color: white; line-height: 1;
+    letter-spacing: -2px;
+  }
+  .ntb-days-num.today { color: #fbbf24; font-size: 2rem; }
+  .ntb-days-label { font-size: 0.65rem; font-weight: 700; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+  .ntb-info { flex: 1; position: relative; z-index: 1; }
+  .ntb-none { color: rgba(255,255,255,0.6); font-size: 0.95rem; font-weight: 500; }
+
+  /* ── SCORE BADGE on card ── */
+  .card-score-badge {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+    font-weight: 900; font-size: 1rem; line-height: 1; border: 2px solid;
+  }
+  .card-score-badge .sdenom { font-size: 0.5rem; font-weight: 700; opacity: 0.65; margin-top: 1px; }
+  .score-none { background: #f8fafc; color: #94a3b8; border-color: #e2e8f0; }
+  .score-low  { background: #fef2f2; color: #dc2626;  border-color: #fca5a5; }
+  .score-mid  { background: #fffbeb; color: #d97706;  border-color: #fcd34d; }
+  .score-high { background: #f0fdf4; color: #16a34a;  border-color: #86efac; }
+  .score-top  { background: #dcfce7; color: #15803d;  border-color: #4ade80; }
+
+  .criteria-score {
+    font-size: 0.72rem; font-weight: 700; color: var(--text-secondary);
+    background: white; border: 1px solid var(--border); border-radius: 100px;
+    padding: 2px 9px;
+  }
+  .criteria-score span { font-weight: 900; color: var(--text-primary); }
+  .criteria-row {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 8px;
+  }
+  .criteria-row:last-child { margin-bottom: 0; }
+  .criteria-icon { font-size: 0.9rem; width: 18px; text-align: center; flex-shrink: 0; }
+  .criteria-label {
+    flex: 1; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .criteria-dots { display: flex; gap: 5px; align-items: center; }
+  .criteria-dot {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: #e2e8f0; cursor: pointer;
+    transition: transform 0.15s cubic-bezier(0.34,1.56,0.64,1), background 0.15s;
+    border: 1.5px solid rgba(0,0,0,0.04); flex-shrink: 0;
+  }
+  .criteria-dot:hover { transform: scale(1.5); }
+
+  .empty-state {
+    text-align: center; padding: 60px 20px; color: var(--text-muted);
+    font-size: 1.1rem; font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-icon">⚽</div>
+    <h1>Alona's Football Trials</h1>
+    <p class="subtitle">Madrid · Categoría Infantil (2013–2014) · Temporada 2026/27</p>
+    <div class="header-badge">⭐ Alona · Born 11 Oct 2014 · Age 11</div>
+  </div>
+</header>
+
+<main>
+  <!-- NEXT TRIAL BANNER -->
+  <div id="nextTrialBanner"></div>
+
+  <!-- DASHBOARD -->
+  <div class="dashboard" id="dashboard"></div>
+
+  <!-- SYNC BAR -->
+  <div class="sync-bar">
+    <span class="sync-dot" id="syncDot"></span>
+    <span class="sync-status" id="syncStatus">Connected</span>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <select id="sortBy" onchange="renderAll()">
+      <option value="date">Sort by Date</option>
+      <option value="status">Sort by Status</option>
+      <option value="rating">Sort by Rating</option>
+      <option value="name">Sort by Name</option>
+    </select>
+    <select id="filterStatus" onchange="renderAll()">
+      <option value="all">All Statuses</option>
+      <option value="pending">Pending</option>
+      <option value="confirmed">Confirmed</option>
+      <option value="attended">Attended</option>
+      <option value="accepted">Accepted</option>
+      <option value="rejected">Rejected</option>
+    </select>
+    <input type="text" id="searchInput" placeholder="Search clubs..." oninput="renderAll()" />
+    <div class="controls-right">
+      <button class="btn btn-primary" onclick="openModal()">+ Add Club</button>
+      <button class="btn btn-pdf" onclick="window.print()">&#x1F5A8; Export PDF</button>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="setView('cards',this)">Cards View</button>
+    <button class="tab-btn" onclick="setView('table',this)">Table View</button>
+    <button class="tab-btn" onclick="setView('sporting',this)">Sporting Hortaleza Schedule</button>
+  </div>
+
+  <!-- STATUS LEGEND -->
+  <div class="legend">
+    <span class="legend-item"><span class="legend-dot" style="background:#9e9e9e"></span> Pending</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#9c27b0"></span> Confirmed</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#ff9800"></span> Attended</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#2196f3"></span> Accepted</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#e53935"></span> Rejected</span>
+  </div>
+
+  <!-- CARDS VIEW -->
+  <div id="view-cards"><div class="cards-grid" id="cardsGrid"></div></div>
+
+  <!-- TABLE VIEW -->
+  <div id="view-table" style="display:none">
+    <div class="table-wrapper">
+      <table id="mainTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Club</th>
+            <th>Date &amp; Time</th>
+            <th>Location</th>
+            <th>Distance</th>
+            <th>Status</th>
+            <th>Done?</th>
+            <th>Rating</th>
+            <th>Notes</th>
+            <th>Website</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SPORTING HORTALEZA SCHEDULE -->
+  <div id="view-sporting" style="display:none">
+    <div class="sporting-section">
+      <h2>🏟️ Sporting Hortaleza — Pruebas de Acceso 2026/27 (Full Schedule)</h2>
+      <p style="font-size:0.82rem;color:#555;margin-bottom:14px;">
+        Alona (born 2014) is highlighted in yellow. Femenino category: every Friday 17:30–19:00.
+        Contact: <strong>GAITAN – 667.398.645</strong> · <a href="mailto:sportingpruebas@gmail.com" style="color:var(--green-mid)">sportingpruebas@gmail.com</a>
+      </p>
+      <div class="sporting-table-wrap">
+        <table class="sporting-table">
+          <thead>
+            <tr>
+              <th class="date-col">Date</th>
+              <th>2011</th>
+              <th>2012</th>
+              <th>2013</th>
+              <th style="background:#1a6bbf">2014 ⭐</th>
+              <th>2015</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="date-col">Sat 31 May 2026</td>
+              <td>9:00–11:00</td>
+              <td>11:00–13:00</td>
+              <td>13:00–15:00</td>
+              <td class="highlight-alona">17:00–19:00</td>
+              <td>17:00–19:00</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="date-col">Sat 6 Jun 2026</td>
+              <td>9:00–10:30</td>
+              <td>—</td>
+              <td>10:30–12:00</td>
+              <td class="highlight-alona">12:00–14:00</td>
+              <td>12:00–14:00</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="date-col">Sun 7 Jun 2026</td>
+              <td>9:00–10:30</td>
+              <td>—</td>
+              <td>10:30–12:00</td>
+              <td class="highlight-alona">12:00–14:00</td>
+              <td>12:00–14:00</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="date-col">Sat 13 Jun 2026</td>
+              <td>9:00–10:30</td>
+              <td>—</td>
+              <td>10:30–12:00</td>
+              <td class="highlight-alona">12:00–14:00</td>
+              <td>12:00–14:00</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="date-col">Sun 14 Jun 2026</td>
+              <td>9:00–10:30</td>
+              <td>—</td>
+              <td>10:30–12:00</td>
+              <td class="highlight-alona">12:00–14:00</td>
+              <td>12:00–14:00</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+        <div style="background:var(--green-bg);border-radius:10px;padding:14px;">
+          <div style="font-weight:700;color:var(--green-dark);margin-bottom:8px;">⚽ Femenino (2013–2019) — ALONA</div>
+          <div style="font-size:0.85rem;">📅 Every <strong>Friday</strong></div>
+          <div style="font-size:0.85rem;">🕔 17:30 – 19:00</div>
+          <div style="font-size:0.85rem;">📆 29 May → 19 June 2026</div>
+          <div style="font-size:0.85rem;margin-top:6px;color:#555;">Fridays: <strong>29 May, 5 Jun, 12 Jun, 19 Jun</strong></div>
+          <div style="font-size:0.85rem;margin-top:4px;">📞 GAITAN: 667.398.645</div>
+        </div>
+        <div style="background:#fff3e0;border-radius:10px;padding:14px;">
+          <div style="font-weight:700;color:#e65100;margin-bottom:8px;">📋 Other Femenino Categories</div>
+          <div style="font-size:0.82rem;margin-bottom:4px;"><strong>2013–2019:</strong> Fri 17:30–19:00 (29 May – 19 Jun)</div>
+          <div style="font-size:0.82rem;margin-bottom:4px;"><strong>2008–2013:</strong> Fri 19:00–21:00 (29 May – 19 Jun)</div>
+          <div style="font-size:0.82rem;margin-bottom:4px;"><strong>2018–2022:</strong> Mon+Wed 17:30–19:00 (4 May – 17 Jun)</div>
+          <div style="font-size:0.82rem;"><strong>2016–2017:</strong> Tue+Thu 17:30–19:00 (4 May – 17 Jun)</div>
+        </div>
+        <div style="background:#e8eaf6;border-radius:10px;padding:14px;">
+          <div style="font-weight:700;color:#283593;margin-bottom:8px;">📞 Contacto Sporting Hortaleza</div>
+          <div style="font-size:0.82rem;margin-bottom:3px;">DIEGO – 661.097.619 (Prebenjamín–Alevín F7)</div>
+          <div style="font-size:0.82rem;margin-bottom:3px;">KIKE – 622.663.602 (Alevín F11, Infantil, Juvenil)</div>
+          <div style="font-size:0.82rem;margin-bottom:3px;">GONZALO – 674.670.553 (Cadete, Senior)</div>
+          <div style="font-size:0.82rem;margin-bottom:3px;"><strong>GAITAN – 667.398.645 (FEMENINO)</strong></div>
+          <div style="font-size:0.82rem;margin-top:6px;">✉️ sportingpruebas@gmail.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ADD CLUB MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h2>⚽ Add New Club</h2>
+    <div class="form-row">
+      <label>Club Name *</label>
+      <input type="text" id="f-name" placeholder="e.g. Atlético de Madrid" />
+    </div>
+    <div class="form-row">
+      <label>Trial Date</label>
+      <input type="date" id="f-date" />
+    </div>
+    <div class="form-row">
+      <label>Time (e.g. 10:00–12:00)</label>
+      <input type="text" id="f-time" placeholder="10:00–12:00" />
+    </div>
+    <div class="form-row">
+      <label>Location / Address</label>
+      <input type="text" id="f-location" placeholder="Stadium or address" />
+    </div>
+    <div class="form-row">
+      <label>Distance from Alcobendas</label>
+      <input type="text" id="f-distance" placeholder="e.g. 15 km" />
+    </div>
+    <div class="form-row">
+      <label>Website</label>
+      <input type="text" id="f-website" placeholder="clubwebsite.com" />
+    </div>
+    <div class="form-row">
+      <label>Status</label>
+      <select id="f-status">
+        <option value="pending">Pending</option>
+        <option value="confirmed">Confirmed</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>Notes</label>
+      <textarea id="f-notes" rows="2" placeholder="Any notes..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="addClub()">Add Club</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── SUPABASE CONFIG ──
+const SB_URL = 'https://ewcsclsjbcdsmmadecyx.supabase.co';
+const SB_KEY = 'sb_publishable_WGIDIjqgOKpCGmVqgl_TQA_rxhQ3Wl4';
+const SB_HEADERS = {
+  'apikey': SB_KEY,
+  'Authorization': 'Bearer ' + SB_KEY,
+  'Content-Type': 'application/json',
+  'Content-Profile': 'public',
+  'Prefer': 'return=representation'
+};
+
+async function dbFetch(path, options = {}) {
+  const res = await fetch(SB_URL + '/rest/v1' + path, {
+    headers: SB_HEADERS,
+    ...options
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.message || 'Database error');
+  }
+  const text = await res.text();
+  return text ? JSON.parse(text) : [];
+}
+
+async function dbLoadAll() {
+  return dbFetch('/clubs?order=id.asc');
+}
+
+async function dbUpdate(id, fields) {
+  return dbFetch(`/clubs?id=eq.${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify(fields)
+  });
+}
+
+async function dbInsert(club) {
+  const rows = await dbFetch('/clubs', {
+    method: 'POST',
+    body: JSON.stringify(club)
+  });
+  return rows[0];
+}
+
+async function dbDelete(id) {
+  return dbFetch(`/clubs?id=eq.${id}`, { method: 'DELETE' });
+}
+
+// ── DATA ──
+const STATUS_ORDER = { accepted:0, confirmed:1, attended:2, pending:3, rejected:4 };
+let clubs = [];
+let currentView = 'cards';
+
+function setSyncStatus(msg, cls = '') {
+  const el = document.getElementById('syncStatus');
+  el.textContent = msg;
+  el.className = 'sync-status' + (cls ? ' ' + cls : '');
+}
+
+async function loadClubs() {
+  setSyncStatus('Loading from database…');
+  try {
+    clubs = await dbLoadAll();
+    setSyncStatus('Connected');
+    renderAll();
+  } catch(e) {
+    setSyncStatus('⚠️ Could not load data: ' + e.message);
+  }
+}
+
+function formatDate(d) {
+  if (!d) return '<span class="tbc">TBC</span>';
+  const dt = new Date(d + 'T12:00:00');
+  return dt.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short', year:'numeric' });
+}
+
+function daysUntil(d) {
+  if (!d) return null;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const trial = new Date(d + 'T00:00:00');
+  return Math.ceil((trial - today) / 86400000);
+}
+
+function getSortedFiltered() {
+  const sort = document.getElementById('sortBy').value;
+  const filter = document.getElementById('filterStatus').value;
+  const search = document.getElementById('searchInput').value.toLowerCase();
+
+  let list = clubs.filter(c => {
+    if (filter !== 'all' && c.status !== filter) return false;
+    if (search && !c.name.toLowerCase().includes(search)) return false;
+    return true;
+  });
+
+  list.sort((a,b) => {
+    if (sort === 'date') {
+      if (!a.date && !b.date) return 0;
+      if (!a.date) return 1;
+      if (!b.date) return -1;
+      return a.date.localeCompare(b.date);
+    }
+    if (sort === 'status') return (STATUS_ORDER[a.status]||9) - (STATUS_ORDER[b.status]||9);
+    if (sort === 'rating') return b.rating - a.rating;
+    if (sort === 'name') return a.name.localeCompare(b.name);
+    return 0;
+  });
+  return list;
+}
+
+function getNextTrial() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  return clubs
+    .filter(c => c.date && new Date(c.date + 'T00:00:00') >= today && c.status !== 'rejected')
+    .sort((a,b) => a.date.localeCompare(b.date))[0] || null;
+}
+
+// ── NEXT TRIAL BANNER ──
+function renderNextTrialBanner() {
+  const next = getNextTrial();
+  const el = document.getElementById('nextTrialBanner');
+  if (!next) {
+    el.innerHTML = `<div class="next-trial-banner"><div class="ntb-info"><div class="ntb-label">Next Trial</div><div class="ntb-none">No upcoming trials scheduled</div></div></div>`;
+    return;
+  }
+  const d = daysUntil(next.date);
+  const daysNum = d === 0 ? '🔥' : d === 1 ? '1' : d;
+  const daysLbl = d === 0 ? 'TODAY' : d === 1 ? 'DAY LEFT' : 'DAYS LEFT';
+  const dateStr = formatDate(next.date).replace(/<[^>]+>/g, '');
+  el.innerHTML = `
+    <div class="next-trial-banner">
+      <div class="ntb-info">
+        <div class="ntb-label">⚡ Next Trial</div>
+        <div class="ntb-club">${next.name}</div>
+        <div class="ntb-date">📅 ${dateStr}${next.time ? ' &nbsp;·&nbsp; 🕐 ' + next.time : ''}</div>
+      </div>
+      <div class="ntb-divider"></div>
+      <div class="ntb-countdown">
+        <div class="ntb-days-num${d === 0 ? ' today' : ''}">${daysNum}</div>
+        <div class="ntb-days-label">${daysLbl}</div>
+      </div>
+    </div>`;
+}
+
+// ── DASHBOARD ──
+function renderDashboard() {
+  const total = clubs.length;
+  const done = clubs.filter(c => ['attended','accepted','rejected'].includes(c.status)).length;
+  const pending = clubs.filter(c => ['pending','confirmed'].includes(c.status)).length;
+  const accepted = clubs.filter(c => c.status === 'accepted').length;
+  const next = getNextTrial();
+
+  let nextHTML = next
+    ? `<div class="stat-num" style="font-size:0.95rem">${next.name}</div>
+       <div class="stat-label">${formatDate(next.date).replace(/<[^>]+>/g,'')}</div>
+       ${next.time ? `<div style="font-size:0.8rem;color:#555;margin-top:2px">${next.time}</div>` : ''}
+       <div class="countdown">${(() => { const d = daysUntil(next.date); return d === 0 ? '🔥 TODAY!' : d === 1 ? '🔥 Tomorrow!' : d < 0 ? `${Math.abs(d)}d ago` : `In ${d} days`; })()}</div>`
+    : `<div class="stat-num" style="font-size:1rem;color:#888">None scheduled</div>`;
+
+  document.getElementById('dashboard').innerHTML = `
+    <div class="stat-card">
+      <div class="stat-card-bg">🏟️</div>
+      <div class="stat-label">Clubs Tracked</div>
+      <div class="stat-num">${total}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-bg">✅</div>
+      <div class="stat-label">Trials Completed</div>
+      <div class="stat-num">${done}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-bg">⏳</div>
+      <div class="stat-label">Trials Pending</div>
+      <div class="stat-num">${pending}</div>
+    </div>
+    <div class="stat-card accepted">
+      <div class="stat-card-bg">🎉</div>
+      <div class="stat-label">Offers Received</div>
+      <div class="stat-num" style="color:#059669">${accepted}</div>
+    </div>
+    <div class="stat-card next">
+      <div class="stat-card-bg">📅</div>
+      <div class="stat-label">Next Trial</div>
+      ${nextHTML}
+    </div>
+  `;
+}
+
+// ── STARS ──
+function starsHTML(clubId, rating, prefix='') {
+  let s = '';
+  for (let i=1;i<=5;i++) {
+    s += `<span class="${prefix}star" data-id="${clubId}" data-val="${i}" onclick="setRating(${clubId},${i})">${i<=rating?'⭐':'☆'}</span>`;
+  }
+  return `<div class="${prefix}stars">${s}</div>`;
+}
+
+// ── CRITERIA ──
+const CRITERIA_DEF = [
+  { key: 'distance',       icon: '📏', label: 'Distance' },
+  { key: 'schedule',       icon: '🕐', label: 'Training hours' },
+  { key: 'impression',     icon: '✨', label: 'First impression' },
+  { key: 'atmosphere',     icon: '🏟️', label: 'Atmosphere' },
+  { key: 'professionality',icon: '🤝', label: 'Professionality' },
+];
+const DOT_COLORS = ['#fca5a5','#fb923c','#fbbf24','#86efac','#22c55e'];
+
+function parseCriteria(c) {
+  const base = { distance:0, schedule:0, impression:0, atmosphere:0, professionality:0 };
+  if (!c.criteria) return base;
+  try {
+    const parsed = typeof c.criteria === 'string' ? JSON.parse(c.criteria) : c.criteria;
+    return { ...base, ...parsed };
+  } catch { return base; }
+}
+
+function criteriaHTML(clubId, cr) {
+  const total = CRITERIA_DEF.reduce((s, x) => s + (cr[x.key] || 0), 0);
+  const max = CRITERIA_DEF.length * 5;
+  const filled = CRITERIA_DEF.filter(x => cr[x.key] > 0).length;
+  const scoreLabel = filled === 0 ? 'Not rated' : `<span>${total}</span>/${max}`;
+
+  const rows = CRITERIA_DEF.map(({ key, icon, label }) => {
+    const val = cr[key] || 0;
+    const dots = [1,2,3,4,5].map(i => {
+      const color = i <= val ? DOT_COLORS[i - 1] : '#e2e8f0';
+      return `<span class="criteria-dot" style="background:${color}" onclick="setCriteria(${clubId},'${key}',${i},${val})" title="${label}: ${i}/5"></span>`;
+    }).join('');
+    return `<div class="criteria-row">
+      <span class="criteria-icon">${icon}</span>
+      <span class="criteria-label">${label}</span>
+      <div class="criteria-dots">${dots}</div>
+    </div>`;
+  }).join('');
+
+  return `<div class="card-criteria">
+    <div class="criteria-header">
+      <span class="criteria-title">Evaluation</span>
+      <span class="criteria-score">${scoreLabel}</span>
+    </div>
+    ${rows}
+  </div>`;
+}
+
+async function setCriteria(id, key, val, current) {
+  const c = clubs.find(x => x.id === id);
+  if (!c) return;
+  const cr = parseCriteria(c);
+  cr[key] = current === val ? 0 : val;  // click same dot = clear
+  c.criteria = cr;
+  renderAll();
+  try {
+    await dbUpdate(id, { criteria: cr });
+    setSyncStatus('✅ Saved', 'saved');
+  } catch(e) { /* criteria column may not exist yet */ }
+}
+
+async function setDate(id, val) {
+  const c = clubs.find(x=>x.id===id);
+  if (!c) return;
+  c.date = val || null;
+  renderAll();
+  await dbUpdate(id, { date: val || null });
+  setSyncStatus('✅ Saved', 'saved');
+}
+
+async function setTime(id, val) {
+  const c = clubs.find(x=>x.id===id);
+  if (!c) return;
+  c.time = val || null;
+  await dbUpdate(id, { time: val || null });
+  setSyncStatus('✅ Saved', 'saved');
+}
+
+async function setRating(id, val) {
+  const c = clubs.find(x=>x.id===id);
+  if (!c) return;
+  c.rating = val;
+  renderAll();
+  await dbUpdate(id, { rating: val });
+  setSyncStatus('✅ Saved', 'saved');
+}
+
+async function setStatus(id, val) {
+  const c = clubs.find(x=>x.id===id);
+  if (!c) return;
+  c.status = val;
+  renderAll();
+  await dbUpdate(id, { status: val });
+  setSyncStatus('✅ Saved', 'saved');
+}
+
+async function setNotes(id, val) {
+  const c = clubs.find(x=>x.id===id);
+  if (!c) return;
+  c.notes = val;
+  await dbUpdate(id, { notes: val });
+  setSyncStatus('✅ Saved', 'saved');
+}
+
+async function toggleDone(id) {
+  const c = clubs.find(x=>x.id===id);
+  if (!c) return;
+  c.done = !c.done;
+  if (c.done && c.status === 'pending') c.status = 'attended';
+  renderAll();
+  await dbUpdate(id, { done: c.done, status: c.status });
+  setSyncStatus('✅ Saved', 'saved');
+}
+
+async function deleteClub(id) {
+  if (!confirm('Remove this club?')) return;
+  clubs = clubs.filter(x=>x.id!==id);
+  renderAll();
+  await dbDelete(id);
+  setSyncStatus('✅ Deleted', 'saved');
+}
+
+// ── CARDS ──
+function renderCards() {
+  const list = getSortedFiltered();
+  const grid = document.getElementById('cardsGrid');
+  if (!list.length) { grid.innerHTML = '<div class="empty-state">No clubs match your filters.</div>'; return; }
+  grid.innerHTML = list.map(c => {
+    const d = c.date ? daysUntil(c.date) : null;
+    let countdownClass = 'card-countdown';
+    let countdownText = '';
+    if (d !== null) {
+      if (d < 0)      { countdownClass += ' past'; countdownText = `${Math.abs(d)}d ago`; }
+      else if (d === 0){ countdownClass += ' today'; countdownText = '🔥 Today!'; }
+      else if (d === 1){ countdownClass += ' soon'; countdownText = '🔥 Tomorrow!'; }
+      else if (d <= 7) { countdownClass += ' soon'; countdownText = `In ${d} days`; }
+      else             { countdownText = `In ${d} days`; }
+    }
+    const cr = parseCriteria(c);
+    const totalScore = CRITERIA_DEF.reduce((s, x) => s + (cr[x.key] || 0), 0);
+    const maxScore = CRITERIA_DEF.length * 5;
+    const scoreCls = totalScore === 0 ? 'score-none' : totalScore <= 9 ? 'score-low' : totalScore <= 16 ? 'score-mid' : totalScore <= 21 ? 'score-high' : 'score-top';
+    const badgeColors = [
+      'linear-gradient(135deg,#1d4ed8,#3b82f6)',
+      'linear-gradient(135deg,#7c3aed,#a78bfa)',
+      'linear-gradient(135deg,#dc2626,#f87171)',
+      'linear-gradient(135deg,#d97706,#fbbf24)',
+      'linear-gradient(135deg,#059669,#34d399)',
+      'linear-gradient(135deg,#0891b2,#22d3ee)',
+      'linear-gradient(135deg,#be185d,#f472b6)',
+      'linear-gradient(135deg,#1e3a5f,#2563eb)',
+    ];
+    const bg = badgeColors[c.id % badgeColors.length];
+    const initials = c.name.split(/\s+/).filter(Boolean).map(w=>w[0].toUpperCase()).slice(0,3).join('');
+    return `
+    <div class="club-card status-${c.status}" id="card-${c.id}">
+      <div class="card-header">
+        <div class="club-logo" style="background:${bg}">${initials}</div>
+        <div class="club-name-wrap">
+          <div class="club-name">${c.name}</div>
+          ${c.website ? `<a class="club-website" href="https://${c.website.replace(/^https?:\/\//,'')}" target="_blank">🌐 ${c.website}</a>` : ''}
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+          <div class="card-score-badge ${scoreCls}" title="Evaluation score">
+            ${totalScore > 0 ? totalScore : '—'}
+            <span class="sdenom">/${maxScore}</span>
+          </div>
+          <div class="card-stars-wrap">${starsHTML(c.id, c.rating)}</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="card-body">
+        <div class="card-row">
+          <span class="card-icon">📅</span>
+          <div class="card-date-block">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <input type="date" class="card-date-input" value="${c.date || ''}" onchange="setDate(${c.id},this.value)" />
+              <input type="text" class="card-time-input" value="${c.time || ''}" placeholder="e.g. 10:00–12:00" onchange="setTime(${c.id},this.value)" />
+            </div>
+            ${d !== null ? `<span class="${countdownClass}">${countdownText}</span>` : ''}
+          </div>
+        </div>
+        <div class="card-row">
+          <span class="card-icon">📍</span>
+          <span>${c.location || '<span class="tbc">Location TBC</span>'}</span>
+        </div>
+        <div class="card-row">
+          <span class="card-icon">🚗</span>
+          <span>${c.distance ? `<strong>${c.distance}</strong> from Alcobendas` : '<span class="tbc">Distance TBC</span>'}</span>
+        </div>
+        <div class="card-row">
+          <span class="card-icon">🏷️</span>
+          <span class="status-badge status-${c.status}">${c.status}</span>
+          <span style="font-size:0.82rem;color:var(--text-muted);margin-left:4px">${c.done ? '· ✅ attended' : ''}</span>
+        </div>
+        <div style="margin-top:12px">
+          <div class="notes-label">Notes</div>
+          <textarea class="notes-input" placeholder="Write observations after the trial…" onchange="setNotes(${c.id},this.value)">${c.notes}</textarea>
+        </div>
+      </div>
+      ${criteriaHTML(c.id, parseCriteria(c))}
+      <div class="card-footer">
+        <select class="status-select" onchange="setStatus(${c.id},this.value)">
+          <option value="pending"   ${c.status==='pending'   ?'selected':''}>Pending</option>
+          <option value="confirmed" ${c.status==='confirmed' ?'selected':''}>Confirmed</option>
+          <option value="attended"  ${c.status==='attended'  ?'selected':''}>Attended</option>
+          <option value="accepted"  ${c.status==='accepted'  ?'selected':''}>Accepted</option>
+          <option value="rejected"  ${c.status==='rejected'  ?'selected':''}>Rejected</option>
+        </select>
+        <button class="btn-sm btn-attend" onclick="toggleDone(${c.id})">
+          ${c.done ? '↩ Unmark' : '✅ Mark attended'}
+        </button>
+        <button class="btn-sm btn-del" onclick="deleteClub(${c.id})" title="Delete">✕</button>
+      </div>
+    </div>
+  `}).join('');
+}
+
+// ── TABLE ──
+function renderTable() {
+  const list = getSortedFiltered();
+  const tbody = document.getElementById('tableBody');
+  if (!list.length) { tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:30px;color:#888">No clubs match your filters.</td></tr>'; return; }
+  tbody.innerHTML = list.map((c,i) => `
+    <tr>
+      <td style="font-weight:700;color:#888">${i+1}</td>
+      <td class="table-club">${c.emoji || '⚽'} ${c.name}</td>
+      <td style="white-space:nowrap">
+        ${c.date ? `<strong>${formatDate(c.date).replace(/<[^>]+>/g,'')}</strong>` : '<em style="color:#aaa">TBC</em>'}
+        ${c.time ? `<br><span style="font-size:0.78rem;color:#555">${c.time}</span>` : ''}
+        ${c.date && daysUntil(c.date) !== null ? `<br><span style="font-size:0.75rem;color:#e65100">${(() => { const d=daysUntil(c.date); return d<0?`${Math.abs(d)}d ago`:d===0?'Today!':d===1?'Tomorrow!':`${d}d`; })()}</span>` : ''}
+      </td>
+      <td style="font-size:0.82rem;max-width:180px">${c.location||'<em style="color:#aaa">TBC</em>'}</td>
+      <td style="white-space:nowrap">${c.distance||'—'}</td>
+      <td><span class="status-badge status-${c.status}">${c.status}</span></td>
+      <td class="checked-cell" onclick="toggleDone(${c.id})">${c.done ? '✅' : '⬜'}</td>
+      <td>
+        <div class="tbl-stars">${[1,2,3,4,5].map(i=>`<span class="tbl-star" onclick="setRating(${c.id},${i})">${i<=c.rating?'⭐':'☆'}</span>`).join('')}</div>
+      </td>
+      <td class="table-notes"><input type="text" class="tbl-note" value="${c.notes.replace(/"/g,'&quot;').replace(/\n/g,' ')}" placeholder="Notes..." onchange="setNotes(${c.id},this.value)" /></td>
+      <td>${c.website ? `<a href="https://${c.website.replace(/^https?:\/\//,'')}" target="_blank" style="color:var(--green-mid);font-size:0.8rem">🌐 Visit</a>` : '—'}</td>
+    </tr>
+  `).join('');
+}
+
+// ── VIEW SWITCHER ──
+function setView(v, btn) {
+  currentView = v;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('view-cards').style.display = v==='cards' ? '' : 'none';
+  document.getElementById('view-table').style.display = v==='table' ? '' : 'none';
+  document.getElementById('view-sporting').style.display = v==='sporting' ? '' : 'none';
+  renderAll();
+}
+
+function renderAll() {
+  renderNextTrialBanner();
+  renderDashboard();
+  if (currentView === 'cards') renderCards();
+  if (currentView === 'table') renderTable();
+}
+
+// ── MODAL ──
+function openModal() { document.getElementById('modalOverlay').classList.add('open'); }
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+document.getElementById('modalOverlay').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+
+async function addClub() {
+  const name = document.getElementById('f-name').value.trim();
+  if (!name) { alert('Please enter a club name.'); return; }
+  const emojis = ['🛡️','🏆','⚽','🎽','👟','🥅','🏅','🎯','🔵','🔴','🟡','🟢','🟣','🟠','⚡','🌟'];
+  const newClub = {
+    name,
+    emoji: null,
+    date: document.getElementById('f-date').value || null,
+    time: document.getElementById('f-time').value || null,
+    location: document.getElementById('f-location').value || null,
+    distance: document.getElementById('f-distance').value || null,
+    website: document.getElementById('f-website').value || null,
+    status: document.getElementById('f-status').value,
+    rating: 0,
+    notes: document.getElementById('f-notes').value,
+    done: false
+  };
+  closeModal();
+  setSyncStatus('Saving…');
+  try {
+    const saved = await dbInsert(newClub);
+    clubs.push(saved);
+    ['f-name','f-date','f-time','f-location','f-distance','f-website','f-notes'].forEach(id => document.getElementById(id).value='');
+    document.getElementById('f-status').value='pending';
+    renderAll();
+    setSyncStatus('✅ Club added and saved to database', 'saved');
+  } catch(e) {
+    setSyncStatus('⚠️ Could not save: ' + e.message);
+  }
+}
+
+// ── INIT ──
+loadClubs();
+</script>
+</body>
+</html>
